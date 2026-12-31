@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="990" viewBox="0 0 1400 990" font-family="DejaVu Sans, sans-serif" fill="#192d44" font-size="21">
+  <title>Гирлянда на ATtiny13A — принципиальная схема</title>
+  <desc>PB3 через резистор 330 Ом управляет входом DIN гирлянды WS2812. Кнопка замыкает PB4 на землю. Контроллер и гирлянда питаются от общего источника 5 В.</desc>
+  <rect width="1400" height="990" fill="white"/>
+  <text x="44" y="59" font-size="43" font-weight="700">Гирлянда на ATtiny13A</text>
+  <text x="1355" y="55" font-size="24" font-weight="700" fill="#007560" text-anchor="end">WS2812   /   DIP-8   /   5 В</text>
+  <text x="45" y="99" font-size="22">Принципиальная схема  •  внутренний генератор 9,6 МГц  •  100 адресных светодиодов</text>
+  <path d="M44 133H1356" stroke="#bfd0da" stroke-width="2"/>
+
+  <!-- Supply, optional switch and common return -->
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 225H164 M234 225H1230V456 M320 225V456 M605 225V306 M1080 225V306" stroke="#c63345"/>
+    <path d="M72 731H1230V476 M320 731V476 M605 731V634 M855 731V663 M1080 731V634" stroke="#17559b"/>
+    <path d="M164 225L224 196" stroke="#192d44"/>
+    <g fill="white">
+      <circle cx="72" cy="225" r="9" stroke="#c63345"/>
+      <circle cx="72" cy="731" r="9" stroke="#17559b"/>
+      <circle cx="164" cy="225" r="6" stroke="#192d44"/>
+      <circle cx="234" cy="225" r="6" stroke="#192d44"/>
+    </g>
+    <path d="M605 731V754 M581 754H629 M590 763H620 M599 772H611" stroke="#17559b"/>
+  </g>
+  <g fill="#c63345">
+    <circle cx="320" cy="225" r="7"/><circle cx="605" cy="225" r="7"/><circle cx="1080" cy="225" r="7"/>
+    <text x="45" y="195" font-weight="700">+5 В</text>
+  </g>
+  <g fill="#17559b">
+    <circle cx="320" cy="731" r="7"/><circle cx="605" cy="731" r="7"/><circle cx="855" cy="731" r="7"/><circle cx="1080" cy="731" r="7"/>
+    <text x="45" y="701" font-weight="700">GND</text>
+  </g>
+  <text x="199" y="178" text-anchor="middle" font-weight="700">S1</text>
+  <text x="199" y="267" text-anchor="middle" font-size="18">Питание</text>
+
+  <!-- Decoupling and polarized bulk capacitor -->
+  <path d="M290 456H350 M290 476H350 M1200 456H1260" stroke="#192d44" stroke-width="5"/>
+  <path d="M1200 482Q1230 470 1260 482" stroke="#192d44" stroke-width="5" fill="none"/>
+  <text x="1250" y="443" fill="#c63345" font-weight="700" font-size="26">+</text>
+  <g text-anchor="end">
+    <text x="267" y="455" font-weight="700">C1</text>
+    <text x="267" y="487">100 нФ</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="1299" y="519" font-weight="700">C2</text>
+    <text x="1299" y="549" font-size="19">1000 мкФ</text>
+    <text x="1299" y="577" font-size="19">10 В</text>
+  </g>
+
+  <!-- U1. Pin numbers outside, signal names inside -->
+  <rect x="465" y="306" width="280" height="328" rx="5" fill="#f1f6f9" stroke="#192d44" stroke-width="3"/>
+  <g text-anchor="middle" font-weight="700">
+    <text x="605" y="341" fill="#c63345">VCC</text>
+    <text x="605" y="610" fill="#17559b">GND</text>
+    <text x="605" y="474" font-size="25">ATtiny13A</text>
+    <text x="605" y="441" font-size="18" fill="#536b7d">U1</text>
+  </g>
+  <g font-size="19" font-weight="700">
+    <text x="620" y="289">8</text><text x="620" y="668">4</text>
+    <text x="425" y="378">1</text><text x="425" y="485">7</text>
+    <text x="425" y="535">6</text><text x="425" y="585">5</text>
+    <text x="763" y="378">2</text><text x="763" y="535">3</text>
+  </g>
+  <text x="481" y="397">RESET</text><text x="481" y="504">PB2</text>
+  <text x="481" y="554">PB1</text><text x="481" y="604">PB0</text>
+  <g text-anchor="end" font-weight="700">
+    <text x="726" y="397" fill="#007560">PB3</text>
+    <text x="726" y="554" fill="#a55200">PB4</text>
+  </g>
+  <g stroke="#536b7d" stroke-width="3">
+    <path d="M401 390H465 M401 497H465 M401 547H465 M401 597H465"/>
+    <path d="M393 382l16 16m0-16l-16 16 M393 489l16 16m0-16l-16 16 M393 539l16 16m0-16l-16 16 M393 589l16 16m0-16l-16 16"/>
+  </g>
+
+  <!-- Data and normally open pushbutton -->
+  <path d="M745 390H806 M904 390H980" stroke="#007560" stroke-width="4"/>
+  <rect x="806" y="375" width="98" height="30" fill="#eff9f5" stroke="#192d44" stroke-width="3"/>
+  <g text-anchor="middle">
+    <text x="855" y="353" font-weight="700">R1</text>
+    <text x="855" y="439">330 Ом</text>
+  </g>
+  <path d="M745 547H855V601" stroke="#a55200" fill="none" stroke-width="4"/>
+  <g stroke="#192d44" stroke-width="4" fill="white">
+    <circle cx="855" cy="601" r="6"/><circle cx="855" cy="663" r="6"/>
+    <path d="M835 595V669 M835 632H814 M814 618V646"/>
+  </g>
+  <text x="878" y="625" font-weight="700">SB1</text>
+  <text x="878" y="654" font-size="19">Режим</text>
+
+  <!-- Strip input -->
+  <rect x="980" y="306" width="200" height="328" rx="5" fill="#eff9f5" stroke="#192d44" stroke-width="3"/>
+  <text x="996" y="397" font-weight="700" fill="#007560">DIN</text>
+  <g text-anchor="middle">
+    <text x="1080" y="341" fill="#c63345" font-weight="700">+5 В</text>
+    <text x="1080" y="474" font-weight="700" font-size="25">WS2812</text>
+    <text x="1080" y="507" font-size="19">Гирлянда</text>
+    <text x="1080" y="610" fill="#17559b" font-weight="700">GND</text>
+  </g>
+
+  <rect x="44" y="806" width="1312" height="166" fill="#eaf1f3" rx="17"/>
+  <g font-size="19">
+    <g font-weight="700">
+      <text x="68" y="843">Питание</text><text x="68" y="878">C1 и C2</text>
+      <text x="68" y="913">SB1</text><text x="68" y="948">×</text>
+    </g>
+    <text x="222" y="843">От блока 5 В веди отдельные пары проводов к плате и гирлянде. Вместо S1 допустима перемычка.</text>
+    <text x="222" y="878">C1 ставь рядом с U1, C2 — у входа гирлянды, минусом к GND. Провод от R1 к DIN сделай коротким.</text>
+    <text x="222" y="913">Кнопка без фиксации замыкает PB4 на GND. Внутреннюю подтяжку включает прошивка.</text>
+    <text x="222" y="948">Эти выводы оставь свободными при работе гирлянды.</text>
+  </g>
+</svg>
