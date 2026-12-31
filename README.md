@@ -4,11 +4,15 @@ This repository contains driver for WS2812 LEDs, running on ATtiny13A (9.6 MHz i
 
 # Wiring
 
-[Download both diagrams as a two-page A4 PDF](docs/layout.pdf) (Russian labels).
+[Download the schematic and both layouts as a three-page A4 PDF](docs/layout.pdf) (Russian labels).
+
+## Schematic
+
+![ATtiny13A schematic with 5 V supply, mode button and WS2812 strip](docs/schematic.svg)
 
 Power the controller and the WS2812 strip with separate pairs of wires from the same 5 V supply.
 Connect the electrolytic capacitor across the strip input power leads, negative terminal to GND.
-Keep the wire to the first LED's DIN short.
+Keep the wire to the first LED’s DIN short. If you omit power switch S1, connect the 5 V supply directly.
 
 ## Solderless breadboard
 
