@@ -8,6 +8,7 @@
 
 #include "tinyLED.h"
 
+#define PCINT0_CLEANUP() GIFR = (1 << PCIF)
 #define PCINT0_ENABLE() GIMSK |= (1 << PCIE)
 #define PCINT0_DISABLE() GIMSK &= ~(1 << PCIE)
 #define PCINT0_ENABLE_PIN(pin) PCMSK |= (1 << pin)
