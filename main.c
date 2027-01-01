@@ -4,31 +4,8 @@
 #include <avr/eeprom.h>
 #include <util/delay.h>
 
-#define byte uint8_t
-
-#include "tinyLED.h"
-
-#define PCINT0_CLEANUP() GIFR = (1 << PCIF)
-#define PCINT0_ENABLE() GIMSK |= (1 << PCIE)
-#define PCINT0_DISABLE() GIMSK &= ~(1 << PCIE)
-#define PCINT0_ENABLE_PIN(pin) PCMSK |= (1 << pin)
-
-#define PORTB_SET_OUTPUT(pin) DDRB |= (1 << pin)
-#define PORTB_SET_INPUT(pin) DDRB &= ~(1 << pin)
-#define PORTB_TOGGLE(pin) PORTB ^= (1 << pin)
-#define PORTB_SET_HIGH(pin) PORTB |= (1 << pin)
-
-#define PINB_GET(pin) PINB & (1 << pin)
-
-#define WDT_DISABLE() WDTCR = 0x0
-#define WDT_PREPARE_CHANGE() WDTCR = (1 << WDCE) | (1 << WDE)
-#define WDT_ENABLE_INTERRUPT_16() WDTCR =  (1 << WDTIE)
-#define WDT_ENABLE_INTERRUPT_32() WDTCR =  (1 << WDTIE) | (1 << WDP0)
-#define WDT_ENABLE_INTERRUPT_64() WDTCR =  (1 << WDTIE) | (1 << WDP1)
-#define WDT_ENABLE_INTERRUPT_125() WDTCR = (1 << WDTIE) | (1 << WDP0) | (1 << WDP1)
-#define WDT_ENABLE_INTERRUPT_250() WDTCR = (1 << WDTIE) | (1 << WDP2)
-
-#define UNDEFINED 0xFF
+#include "./lib/attiny13a_def.h"
+#include "./lib/attiny13a_9600khz_ws2812b.h"
 
 #define CH_0 0xFF
 #define CH_R 0
@@ -63,11 +40,10 @@ const uint8_t wave_soft[WAVE_LEN] PROGMEM = {
    30, 15,  8,  3,  1,  0,  0,  0
 };
 
-static inline void pgm_read_block(const void *s, void *dest, uint8_t len) {
-    uint8_t *dp = (uint8_t *)dest;
-    for (uint8_t i=0; i<len; i++) {
-        dp[i] = pgm_read_byte(i + (const uint8_t *)s);
-    }
+// Match tinyLED's setBrightness(200): square correction, then fade8.
+static inline uint8_t scale_channel(uint8_t value) {
+    const uint8_t brightness = (200UL * 200 + 255) >> 8;
+    return ((uint16_t)value * (brightness + 1)) >> 8;
 }
 
 typedef struct Mode {
@@ -103,7 +79,7 @@ volatile uint8_t button_tick_counter = 0;
 #define SINGLE_PRESS 3
 
 ISR(PCINT0_vect) {
-    if (PINB_GET(PB4)) {
+    if (PINB_IS_HIGH(PB4)) {
         if (button_tick_counter > LONG_PRESS) {
             uint8_t previous_cell_idx = cell_idx;
             if (++cell_idx >= EE_SIZE) cell_idx = 0;
@@ -143,8 +119,7 @@ int main(void) {
 
     button_tick_counter = 0;
 
-    tinyLED<3> led;
-    led.setBrightness(200);
+    PORTB_SET_OUTPUT(PB3);
 
     WDT_PREPARE_CHANGE();
     WDT_ENABLE_INTERRUPT_16();
@@ -166,7 +141,10 @@ int main(void) {
             if (mode.soft != CH_0) color[mode.soft] = pgm_read_byte(&wave_soft[idx]);
             if (mode.hard != CH_0) color[mode.hard] = pgm_read_byte(&wave_hard[idx]);
 
-            led.sendRGB(color[CH_R], color[CH_G], color[CH_B]);
+            // WS2812 expects GRB.
+            write<PB3>(scale_channel(color[CH_G]));
+            write<PB3>(scale_channel(color[CH_R]));
+            write<PB3>(scale_channel(color[CH_B]));
         }
         if (step >= WAVE_LEN - 1) step = 0;
         else ++step;

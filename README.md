@@ -40,6 +40,21 @@ The firmware supports 9 LED modes using wave-like brightness patterns:
 - 3 modes: single-color waves (Red, Green, Blue)
 - 6 modes: dual-color waves, combining a main color with a secondary shade
 
-# Dependencies
+# Build
 
-Using tinyLED C++ header only [library](https://github.com/GyverLibs/microLED/) from AlexGyver
+Install Git, GNU Make, AVR GCC with C++ support, AVR binutils and avr-libc.
+Clone with submodules so the Makefile symlink resolves to `lib/Makefile`.
+
+```sh
+git clone --recurse-submodules https://github.com/bakineugene/attiny13a_new_years_lights.git
+cd attiny13a_new_years_lights
+make build
+```
+
+For an existing checkout, run `git submodule update --init` before building.
+The build produces `build/main.elf`, `build/main.hex` (flash) and `build/main.eep` (EEPROM).
+
+The [ATtiny13A library](https://github.com/bakineugene/attiny13a_library) provides the GPIO,
+interrupt and watchdog macros, the flash read helper and the 9.6 MHz WS2812B transmitter.
+The transmitter is based on [AlexGyver's tinyLED](https://github.com/GyverLibs/microLED/blob/470f4f5a1aabb362cd584b7be62b6afc44fae37f/src/tinyLED.h).
+The firmware keeps the original `setBrightness(200)` scaling and sends colors in GRB order.
