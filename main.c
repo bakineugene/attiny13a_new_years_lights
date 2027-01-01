@@ -40,11 +40,11 @@ const uint8_t wave_soft[WAVE_LEN] PROGMEM = {
    30, 15,  8,  3,  1,  0,  0,  0
 };
 
-// tinyLED's nonlinear brightness scale maps 200 to 157.
-static constexpr uint8_t brightness = 157;
+// Match tinyLED's nonlinear setBrightness(200) with a fixed scale of 158/256.
+static constexpr uint8_t brightness_scale = 158;
 
 static inline uint8_t scale_channel(uint8_t value) {
-    return ((uint16_t)value * (brightness + 1)) >> 8;
+    return ((uint16_t)value * brightness_scale) >> 8;
 }
 
 typedef struct Mode {
