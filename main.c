@@ -40,10 +40,12 @@ const uint8_t wave_soft[WAVE_LEN] PROGMEM = {
    30, 15,  8,  3,  1,  0,  0,  0
 };
 
-// Match tinyLED's setBrightness(200): square correction, then fade8.
+// Match tinyLED's square correction and fade8 scaling.
+static constexpr uint8_t brightness = 200;
+static constexpr uint8_t corrected_brightness = ((uint16_t)brightness * brightness + 255) >> 8;
+
 static inline uint8_t scale_channel(uint8_t value) {
-    const uint8_t brightness = (200UL * 200 + 255) >> 8;
-    return ((uint16_t)value * (brightness + 1)) >> 8;
+    return ((uint16_t)value * (corrected_brightness + 1)) >> 8;
 }
 
 typedef struct Mode {
